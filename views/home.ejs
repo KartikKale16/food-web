@@ -1,0 +1,93 @@
+<%- include('partials/header') %>
+
+<section class="hero">
+    <div class="hero-content animate-fade-in-up">
+        <div class="hero-badge">🚀 Fast Delivery Available</div>
+        <h1>Hungry? We've Got<br><span>You Covered.</span></h1>
+        <p>Delicious food from your favorite local restaurants, delivered straight to your door — hot and fast.</p>
+        <div class="hero-actions">
+            <a href="/restaurants" class="btn">🍽️ Browse Restaurants</a>
+            <a href="/register" class="btn btn-secondary">Join Free</a>
+        </div>
+        <div class="hero-stats">
+            <div class="hero-stat">
+                <strong>500+</strong>
+                <span>Menu Items</span>
+            </div>
+            <div class="hero-stat">
+                <strong>30min</strong>
+                <span>Avg Delivery</span>
+            </div>
+            <div class="hero-stat">
+                <strong>4.8★</strong>
+                <span>Avg Rating</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div style="margin-bottom: 3.5rem;">
+    <h2 class="section-title">Featured Foods</h2>
+    <p>Handpicked favorites loved by our community</p>
+    <div class="grid">
+        <% if (featuredFoods && featuredFoods.length > 0) { %>
+            <% featuredFoods.forEach(food => { %>
+                <div class="card">
+                    <div class="card-img-wrap">
+                        <img src="<%= food.image %>" alt="<%= food.name %>" class="card-img" onerror="this.src='/uploads/default-food.jpg'">
+                        <span class="card-badge">$<%= food.price %></span>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title"><%= food.name %></h3>
+                        <p class="card-meta">🏪 <%= food.restaurant ? food.restaurant.name : 'Unknown' %></p>
+                        <p class="card-price">$<%= food.price %></p>
+                        <button class="btn w-full" onclick="addToCart('<%= food._id %>', '<%= food.name %>', <%= food.price %>, '<%= food.image %>')">+ Add to Cart</button>
+                    </div>
+                </div>
+            <% }) %>
+        <% } else { %>
+            <div class="empty-state" style="grid-column: 1/-1;">
+                <div class="empty-icon">🍽️</div>
+                <h3>No featured items yet</h3>
+                <p>Check back soon for delicious picks!</p>
+            </div>
+        <% } %>
+    </div>
+</div>
+
+<div style="margin-bottom: 2rem;">
+    <h2 class="section-title">Top Restaurants</h2>
+    <p>Discover the best spots near you</p>
+    <div class="grid">
+        <% if (restaurants && restaurants.length > 0) { %>
+            <% restaurants.forEach(r => { %>
+                <div class="card">
+                    <a href="/restaurants/<%= r._id %>">
+                        <div class="card-img-wrap">
+                            <img src="<%= r.image %>" alt="<%= r.name %>" class="card-img" onerror="this.src='/uploads/default-restaurant.jpg'">
+                        </div>
+                        <div class="card-content">
+                            <h3 class="card-title"><%= r.name %></h3>
+                            <div class="card-meta">
+                                <span class="rating">⭐ <%= r.rating %>/5</span>
+                                <span>•</span>
+                                <span><%= r.address %></span>
+                            </div>
+                            <div style="margin-top: 0.75rem;">
+                                <span class="btn btn-outline" style="font-size:0.82rem; padding:0.4rem 1rem;">View Menu →</span>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            <% }) %>
+        <% } else { %>
+            <div class="empty-state" style="grid-column: 1/-1;">
+                <div class="empty-icon">🏪</div>
+                <h3>No restaurants yet</h3>
+                <p><a href="/store-register" style="color:var(--primary)">Be the first to join!</a></p>
+            </div>
+        <% } %>
+    </div>
+</div>
+
+<%- include('partials/footer') %>

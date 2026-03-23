@@ -1,0 +1,89 @@
+<%- include('partials/header') %>
+
+<div class="page-header">
+    <h2>Your Cart</h2>
+    <p>Review your items before checking out</p>
+</div>
+
+<div id="cart-container"></div>
+
+<script>
+    function renderCart() {
+        const cart = getCart();
+        const container = document.getElementById('cart-container');
+
+        if (cart.length === 0) {
+            container.innerHTML = `
+                <div class="empty-state" style="padding: 5rem 2rem;">
+                    <div class="empty-icon">🛒</div>
+                    <h3>Your cart is empty</h3>
+                    <p>Looks like you haven't added anything yet.</p>
+                    <a href="/restaurants" class="btn" style="margin-top: 1.5rem;">Browse Restaurants</a>
+                </div>`;
+            return;
+        }
+
+        let total = 0;
+        let itemsHtml = '';
+
+        cart.forEach(item => {
+            const itemTotal = item.price * item.quantity;
+            total += itemTotal;
+            itemsHtml += `
+                <div class="cart-item">
+                    <div style="display:flex; align-items:center; gap:1rem;">
+                        <img src="${item.image}" alt="${item.name}"
+                             style="width:64px; height:64px; object-fit:cover; border-radius: 10px; border: 1px solid var(--border);"
+                             onerror="this.src='/uploads/default-food.jpg'">
+                        <div>
+                            <h4 style="font-weight:700; margin-bottom:0.25rem;">${item.name}</h4>
+                            <p style="font-size:0.85rem; color: var(--text-muted);">$${item.price} × ${item.quantity}</p>
+                        </div>
+                    </div>
+                    <div style="display:flex; align-items:center; gap:1rem;">
+                        <strong style="color: var(--primary);">$${itemTotal.toFixed(2)}</strong>
+                        <button class="btn btn-danger" style="padding: 0.35rem 0.8rem; font-size:0.78rem;"
+                                onclick="removeFromCart('${item.id}')">✕ Remove</button>
+                    </div>
+                </div>`;
+        });
+
+        container.innerHTML = `
+            <div class="cart-layout">
+                <div>
+                    <div class="cart-list">
+                        <div class="cart-list-header">🛒 Cart Items (${cart.length})</div>
+                        ${itemsHtml}
+                    </div>
+                    <div style="margin-top: 1rem; display:flex; gap:1rem;">
+                        <button class="btn btn-secondary" onclick="clearCart()" style="font-size:0.85rem;">🗑️ Clear Cart</button>
+                    </div>
+                </div>
+                <div class="cart-summary-card">
+                    <h3 style="font-size:1rem; font-weight:700; margin-bottom:1rem; color: var(--text-secondary);">ORDER SUMMARY</h3>
+                    <div class="summary-item">
+                        <span>Subtotal</span>
+                        <span>$${total.toFixed(2)}</span>
+                    </div>
+                    <div class="summary-item">
+                        <span>Delivery Fee</span>
+                        <span style="color:var(--success); font-weight:600;">FREE</span>
+                    </div>
+                    <div class="cart-total">
+                        <span>Total</span>
+                        <span>$${total.toFixed(2)}</span>
+                    </div>
+                    <a href="/checkout" class="btn w-full" style="padding:0.9rem; justify-content:center; font-size:1rem; margin-top: 0.5rem;">
+                        Checkout →
+                    </a>
+                    <a href="/restaurants" class="btn btn-secondary w-full" style="padding:0.75rem; justify-content:center; font-size:0.9rem; margin-top:0.75rem;">
+                        + Add More Items
+                    </a>
+                </div>
+            </div>`;
+    }
+
+    document.addEventListener('DOMContentLoaded', renderCart);
+</script>
+
+<%- include('partials/footer') %>

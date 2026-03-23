@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FoodWeb – Order Delicious Food Online</title>
+    <meta name="description" content="FoodWeb - Order from the best restaurants near you. Fast delivery, great food.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <nav class="navbar" id="navbar">
+        <a href="/" class="nav-brand">🍔 FoodWeb</a>
+        <div class="nav-links">
+            <a href="/restaurants">Restaurants</a>
+            <% if (user) { %>
+                <a href="/orders">My Orders</a>
+                <a href="/cart" id="cart-nav" style="display:flex;align-items:center;gap:0.3rem;">
+                    🛒 Cart (<span id="cart-count">0</span>)
+                </a>
+                <% if (user.role === 'admin' || user.role === 'store_owner') { %>
+                    <a href="/admin/dashboard" class="btn btn-outline" style="padding:0.45rem 1rem;font-size:0.82rem;">
+                        <%= user.role === 'admin' ? '⚡ Super Admin' : '🏪 Dashboard' %>
+                    </a>
+                <% } %>
+                <a href="/api/auth/logout" class="btn btn-secondary">Logout</a>
+            <% } else { %>
+                <a href="/cart" id="cart-nav" style="display:flex;align-items:center;gap:0.3rem;">
+                    🛒 Cart (<span id="cart-count">0</span>)
+                </a>
+                <a href="/store-register" style="color: var(--primary); font-weight: 600; font-size:0.88rem;">Partner with us</a>
+                <a href="/login">Login</a>
+                <a href="/register" class="btn">Sign Up</a>
+            <% } %>
+        </div>
+    </nav>
+    <main class="container">
+
+<script>
+    // Navbar scroll effect
+    window.addEventListener('scroll', () => {
+        const nav = document.getElementById('navbar');
+        if (window.scrollY > 20) nav.classList.add('scrolled');
+        else nav.classList.remove('scrolled');
+    });
+</script>

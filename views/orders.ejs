@@ -1,0 +1,66 @@
+<%- include('partials/header') %>
+
+<div class="page-header">
+    <h2>My Orders</h2>
+    <p>Track your current and past orders</p>
+</div>
+
+<% if (orders && orders.length > 0) { %>
+    <% orders.forEach(order => { %>
+        <div class="order-card">
+            <div class="order-card-header">
+                <div>
+                    <div style="font-size:0.75rem; text-transform:uppercase; letter-spacing:1px; color:var(--text-muted); margin-bottom:0.3rem;">Order</div>
+                    <h3 style="font-size: 1rem; font-weight: 700;">#<%= order._id.toString().substring(18).toUpperCase() %></h3>
+                    <p style="font-size: 0.82rem; color: var(--text-muted); margin-top: 0.25rem;">
+                        🕐 <%= new Date(order.createdAt).toLocaleString() %>
+                    </p>
+                </div>
+                <div style="text-align: right;">
+                    <% 
+                        let statusClass = 'status-pending';
+                        if (order.status === 'Preparing') statusClass = 'status-preparing';
+                        if (order.status === 'Delivered') statusClass = 'status-delivered';
+                    %>
+                    <span class="status-badge <%= statusClass %>"><%= order.status %></span>
+                    <div style="font-size: 1.3rem; font-weight: 800; color: var(--text-primary); margin-top: 0.5rem;">$<%= order.totalAmount.toFixed(2) %></div>
+                </div>
+            </div>
+
+            <div class="order-card-body">
+                <div style="font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; color: var(--text-muted); margin-bottom: 0.75rem;">Items Ordered</div>
+                <ul style="display: flex; flex-direction: column; gap: 0.5rem;">
+                    <% order.items.forEach(item => { %>
+                        <li style="display: flex; justify-content: space-between; align-items: center; font-size: 0.9rem;">
+                            <span style="color: var(--text-secondary);">
+                                <span style="color: var(--primary); font-weight: 700;"><%= item.quantity %>×</span>
+                                <%= item.food ? item.food.name : '(Deleted Item)' %>
+                            </span>
+                            <span style="font-weight: 600; color: var(--text-primary);">$<%= (item.price * item.quantity).toFixed(2) %></span>
+                        </li>
+                    <% }) %>
+                </ul>
+            </div>
+
+            <div class="order-card-footer">
+                <div>
+                    <div style="font-size:0.72rem; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.5px; margin-bottom:0.2rem;">Delivery Address</div>
+                    <div style="font-size:0.88rem; color:var(--text-secondary);">📍 <%= order.deliveryAddress %></div>
+                </div>
+                <div>
+                    <div style="font-size:0.72rem; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.5px; margin-bottom:0.2rem;">Payment</div>
+                    <div style="font-size:0.88rem; color:var(--text-secondary);">💳 <%= order.paymentMethod %></div>
+                </div>
+            </div>
+        </div>
+    <% }) %>
+<% } else { %>
+    <div class="empty-state">
+        <div class="empty-icon">📦</div>
+        <h3>No orders yet</h3>
+        <p>You haven't placed any orders. Start exploring!</p>
+        <a href="/restaurants" class="btn" style="margin-top: 1.5rem;">Browse Restaurants</a>
+    </div>
+<% } %>
+
+<%- include('partials/footer') %>

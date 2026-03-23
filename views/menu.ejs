@@ -1,0 +1,50 @@
+<%- include('partials/header') %>
+
+<div style="position: relative; margin: -2rem -5% 2.5rem; overflow: hidden;">
+    <div class="restaurant-hero">
+        <img src="<%= restaurant.image || '/uploads/default-restaurant.jpg' %>" alt="<%= restaurant.name %>" class="restaurant-hero-img" onerror="this.src='/uploads/default-restaurant.jpg'">
+        <div class="restaurant-hero-overlay">
+            <div class="restaurant-hero-info">
+                <h1><%= restaurant.name %></h1>
+                <p>
+                    <span class="rating" style="margin-right: 0.75rem;">⭐ <%= restaurant.rating %> / 5</span>
+                    📍 <%= restaurant.address %>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="page-header">
+    <h2>Menu</h2>
+    <p>Choose from our delicious selection</p>
+</div>
+
+<div class="grid">
+    <% if (foods && foods.length > 0) { %>
+        <% foods.forEach(food => { %>
+            <div class="card">
+                <div class="card-img-wrap">
+                    <img src="<%= food.image %>" alt="<%= food.name %>" class="card-img" onerror="this.src='/uploads/default-food.jpg'">
+                    <span class="card-badge"><%= food.category %></span>
+                </div>
+                <div class="card-content">
+                    <h3 class="card-title"><%= food.name %></h3>
+                    <p style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 0.75rem; line-height: 1.5;"><%= food.description %></p>
+                    <div style="display: flex; align-items: center; justify-content: space-between; margin-top: 1rem;">
+                        <span class="card-price" style="margin: 0;">$<%= food.price %></span>
+                        <button class="btn" style="padding: 0.5rem 1rem; font-size: 0.85rem;" onclick="addToCart('<%= food._id %>', '<%= food.name %>', <%= food.price %>, '<%= food.image %>')">+ Add</button>
+                    </div>
+                </div>
+            </div>
+        <% }) %>
+    <% } else { %>
+        <div class="empty-state" style="grid-column: 1/-1;">
+            <div class="empty-icon">🍽️</div>
+            <h3>No items on the menu yet</h3>
+            <p>Check back soon!</p>
+        </div>
+    <% } %>
+</div>
+
+<%- include('partials/footer') %>

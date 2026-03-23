@@ -1,0 +1,151 @@
+<%- include('partials/header') %>
+
+<div class="page-header">
+    <h2>Checkout</h2>
+    <p>Almost there! Complete your order details.</p>
+</div>
+
+<div class="checkout-layout">
+    <!-- Form Section -->
+    <div>
+        <div class="checkout-section" style="margin-bottom: 1.5rem;">
+            <h3>📍 Delivery Details</h3>
+            <form id="checkout-form">
+                <div class="form-group">
+                    <label for="address">Delivery Address</label>
+                    <textarea id="address" name="address" rows="3" placeholder="Enter your full delivery address..." required><%= user ? user.address : '' %></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Payment Method</label>
+                    <div class="payment-option selected" id="opt-cod" onclick="selectPayment('COD')">
+                        <div class="payment-option-icon">💵</div>
+                        <div>
+                            <div style="font-weight: 600; font-size:0.9rem;">Cash on Delivery</div>
+                            <div style="font-size:0.78rem; color:var(--text-muted);">Pay when your order arrives</div>
+                        </div>
+                        <input type="radio" name="paymentMethod" id="paymentMethod" value="COD" checked style="margin-left: auto;">
+                    </div>
+                    <div class="payment-option" id="opt-online" onclick="selectPayment('Online')">
+                        <div class="payment-option-icon">💳</div>
+                        <div>
+                            <div style="font-weight: 600; font-size:0.9rem;">Online Payment</div>
+                            <div style="font-size:0.78rem; color:var(--text-muted);">Credit/Debit card (Demo)</div>
+                        </div>
+                        <input type="radio" name="paymentMethod" value="Online" style="margin-left: auto;">
+                    </div>
+                </div>
+
+                <div id="online-payment-ui" style="display: none; background: var(--bg-surface); border: 1px solid var(--border); padding: 1.25rem; border-radius: var(--radius-sm); margin-bottom: 1.5rem;">
+                    <div class="form-group" style="margin-bottom: 0.75rem;">
+                        <label>Card Number</label>
+                        <input type="text" placeholder="1234 5678 9012 3456" maxlength="19">
+                    </div>
+                    <div style="display: flex; gap: 1rem;">
+                        <div class="form-group" style="flex:1; margin-bottom:0;">
+                            <label>Expiry</label>
+                            <input type="text" placeholder="MM / YY">
+                        </div>
+                        <div class="form-group" style="flex:1; margin-bottom:0;">
+                            <label>CVV</label>
+                            <input type="text" placeholder="•••">
+                        </div>
+                    </div>
+                    <p style="font-size: 0.78rem; color: var(--text-muted); margin-top: 0.75rem;">⚠️ Demo only — no real charge will be made.</p>
+                </div>
+
+                <button type="submit" id="place-order-btn" class="btn w-full" style="padding: 1rem; font-size: 1rem; justify-content:center;">
+                    🚀 Place Order
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Summary Card -->
+    <div class="order-summary-card">
+        <h3 style="font-size:0.8rem; font-weight:700; text-transform:uppercase; letter-spacing:1px; color:var(--text-muted); margin-bottom:1.25rem;">Order Summary</h3>
+        <div id="checkout-summary"></div>
+        <div style="margin-top: 1rem; font-size:0.82rem; color:var(--text-muted); display:flex; align-items:center; gap:0.5rem;">
+            🔒 Secured & encrypted checkout
+        </div>
+    </div>
+</div>
+
+<script>
+    let totalAmount = 0;
+    let selectedPayment = 'COD';
+
+    function selectPayment(method) {
+        selectedPayment = method;
+        document.getElementById('opt-cod').classList.toggle('selected', method === 'COD');
+        document.getElementById('opt-online').classList.toggle('selected', method === 'Online');
+        document.querySelectorAll('input[name="paymentMethod"]').forEach(r => r.checked = (r.value === method));
+        document.getElementById('online-payment-ui').style.display = method === 'Online' ? 'block' : 'none';
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        const cart = getCart();
+        if (cart.length === 0) {
+            showToast('Your cart is empty!', 'error');
+            window.location.href = '/restaurants';
+            return;
+        }
+
+        const summary = document.getElementById('checkout-summary');
+        let html = '';
+
+        cart.forEach(item => {
+            const itemTotal = item.price * item.quantity;
+            totalAmount += itemTotal;
+            html += `<div class="summary-item">
+                        <span>${item.name} ×${item.quantity}</span>
+                        <span>$${itemTotal.toFixed(2)}</span>
+                     </div>`;
+        });
+
+        html += `<div class="summary-item" style="margin-top:0.5rem;">
+                    <span>Delivery</span>
+                    <span style="color:var(--success); font-weight:600;">FREE</span>
+                 </div>
+                 <div class="summary-item total">
+                    <span>Total</span>
+                    <span>$${totalAmount.toFixed(2)}</span>
+                 </div>`;
+        summary.innerHTML = html;
+
+        document.getElementById('checkout-form').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const btn = document.getElementById('place-order-btn');
+            btn.disabled = true;
+            btn.textContent = 'Placing Order...';
+
+            const items = cart.map(c => ({ food: c.id, quantity: c.quantity, price: c.price }));
+            const address = document.getElementById('address').value;
+
+            try {
+                const res = await fetch('/api/orders', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ items, totalAmount, deliveryAddress: address, paymentMethod: selectedPayment })
+                });
+
+                if (res.ok) {
+                    clearCart();
+                    showToast('Order placed successfully! 🎉', 'success');
+                    setTimeout(() => window.location.href = '/orders', 1200);
+                } else {
+                    const text = await res.text();
+                    showToast('Error: ' + text, 'error');
+                    btn.disabled = false;
+                    btn.textContent = '🚀 Place Order';
+                }
+            } catch (err) {
+                showToast('Connection error. Please try again.', 'error');
+                btn.disabled = false;
+                btn.textContent = '🚀 Place Order';
+            }
+        });
+    });
+</script>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,56 @@
+<%- include('../partials/header') %>
+
+<div class="admin-top-bar">
+    <div class="page-header" style="margin:0;">
+        <h2>Admin Dashboard</h2>
+        <p>Overview of your platform</p>
+    </div>
+</div>
+
+<!-- Stat Cards -->
+<div class="grid" style="grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); margin-bottom: 2.5rem;">
+    <div class="stat-card red">
+        <div class="stat-icon red">👥</div>
+        <div class="stat-value"><%= stats.userCount %></div>
+        <div class="stat-label">Total Users</div>
+    </div>
+    <div class="stat-card blue">
+        <div class="stat-icon blue">📦</div>
+        <div class="stat-value"><%= stats.orderCount %></div>
+        <div class="stat-label">Total Orders</div>
+    </div>
+    <div class="stat-card orange">
+        <div class="stat-icon orange">🏪</div>
+        <div class="stat-value"><%= stats.restaurantCount %></div>
+        <div class="stat-label">Restaurants</div>
+    </div>
+    <div class="stat-card green">
+        <div class="stat-icon green">🍔</div>
+        <div class="stat-value"><%= stats.foodCount %></div>
+        <div class="stat-label">Food Items</div>
+    </div>
+</div>
+
+<!-- Revenue Card -->
+<div class="stat-card stat-revenue" style="margin-bottom: 2.5rem; display: flex; align-items: center; gap: 2rem; flex-wrap: wrap;">
+    <div>
+        <div class="stat-icon green" style="width:56px;height:56px;font-size:1.7rem;">💰</div>
+    </div>
+    <div>
+        <div style="font-size:0.8rem; text-transform:uppercase; letter-spacing:1px; color:var(--text-muted); margin-bottom:0.35rem;">Total Revenue</div>
+        <div class="stat-value">$<%= stats.totalRevenue.toFixed(2) %></div>
+    </div>
+</div>
+
+<!-- Quick Actions -->
+<div class="admin-panel">
+    <div class="admin-panel-title">⚡ Quick Actions</div>
+    <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+        <a href="/admin/restaurants" class="btn" style="font-size:0.9rem;">🏪 Manage Restaurants</a>
+        <a href="/admin/foods" class="btn btn-secondary" style="font-size:0.9rem;">🍔 Manage Foods</a>
+        <a href="/admin/orders" class="btn btn-secondary" style="font-size:0.9rem;">📦 Manage Orders</a>
+        <a href="/" class="btn btn-secondary" style="font-size:0.9rem;">🌐 View Site</a>
+    </div>
+</div>
+
+<%- include('../partials/footer') %>

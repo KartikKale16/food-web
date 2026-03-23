@@ -1,0 +1,297 @@
+<%- include('partials/header') %>
+
+<style>
+    .partner-hero {
+        padding: 5rem 2rem;
+        background: radial-gradient(circle at 70% 30%, rgba(255, 71, 87, 0.15) 0%, transparent 50%),
+                    linear-gradient(135deg, rgba(15, 15, 26, 0.95) 0%, rgba(26, 26, 46, 0.9) 100%);
+        border-radius: var(--radius-xl);
+        margin-bottom: 4rem;
+        text-align: center;
+        border: 1px solid var(--border);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .partner-hero h1 {
+        font-size: clamp(2.5rem, 6vw, 4rem);
+        margin-bottom: 1.5rem;
+        line-height: 1.1;
+    }
+
+    .partner-hero p {
+        font-size: 1.25rem;
+        color: var(--text-secondary);
+        max-width: 700px;
+        margin: 0 auto 2.5rem;
+    }
+
+    .benefits-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2rem;
+        margin-bottom: 5rem;
+    }
+
+    .benefit-card {
+        background: var(--bg-card);
+        padding: 2.5rem;
+        border-radius: var(--radius-lg);
+        border: 1px solid var(--border);
+        transition: var(--transition);
+        text-align: center;
+    }
+
+    .benefit-card:hover {
+        transform: translateY(-10px);
+        border-color: var(--primary);
+        box-shadow: var(--shadow-lg);
+    }
+
+    .benefit-icon {
+        width: 64px;
+        height: 64px;
+        background: rgba(255, 71, 87, 0.1);
+        color: var(--primary);
+        border-radius: var(--radius);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 1.5rem;
+        font-size: 1.5rem;
+    }
+
+    .benefit-card h3 {
+        font-size: 1.5rem;
+        margin-bottom: 1rem;
+        color: var(--text-primary);
+    }
+
+    .benefit-card p {
+        color: var(--text-secondary);
+        line-height: 1.6;
+    }
+
+    .how-it-works {
+        background: var(--bg-surface);
+        padding: 4rem;
+        border-radius: var(--radius-xl);
+        border: 1px solid var(--border);
+        margin-bottom: 5rem;
+    }
+
+    .steps-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 3rem;
+        position: relative;
+    }
+
+    .step {
+        position: relative;
+        z-index: 1;
+    }
+
+    .step-number {
+        font-size: 4rem;
+        font-weight: 900;
+        color: rgba(255, 71, 87, 0.1);
+        position: absolute;
+        top: -1rem;
+        left: -1rem;
+        line-height: 1;
+        z-index: -1;
+    }
+
+    .step h4 {
+        font-size: 1.25rem;
+        margin-bottom: 0.75rem;
+        color: var(--primary);
+        font-weight: 700;
+    }
+
+    .registration-section {
+        max-width: 900px;
+        margin: 0 auto 5rem;
+        display: grid;
+        grid-template-columns: 1fr 1.2fr;
+        gap: 4rem;
+        align-items: start;
+    }
+
+    @media (max-width: 850px) {
+        .registration-section {
+            grid-template-columns: 1fr;
+            gap: 3rem;
+        }
+    }
+
+    .cta-text h2 {
+        font-size: 2.5rem;
+        margin-bottom: 1.5rem;
+        background: linear-gradient(135deg, var(--text-primary), var(--text-secondary));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    .cta-text ul {
+        margin-top: 2rem;
+    }
+
+    .cta-text li {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        margin-bottom: 1rem;
+        color: var(--text-secondary);
+    }
+
+    .cta-text li svg {
+        color: var(--success);
+        flex-shrink: 0;
+    }
+</style>
+
+<div class="container">
+    <!-- Hero Section -->
+    <section class="partner-hero">
+        <div class="hero-badge">Partner Program</div>
+        <h1>Grow Your Business with <span>FoodWeb</span></h1>
+        <p>Join thousands of restaurants that have grown their sales by partnering with us. We handle the technology and delivery, so you can focus on cooking delicious food.</p>
+        <div class="hero-actions">
+            <a href="#register" class="btn btn-primary">Join Now</a>
+            <a href="#benefits" class="btn btn-secondary">Learn More</a>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section id="benefits" style="margin-bottom: 5rem;">
+        <div class="page-header" style="text-align: center;">
+            <h2>Why Partner With Us?</h2>
+            <p>Everything you need to take your restaurant to the next level</p>
+        </div>
+        <div class="benefits-grid">
+            <div class="benefit-card">
+                <div class="benefit-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline><polyline points="16 7 22 7 22 13"></polyline></svg>
+                </div>
+                <h3>Revenue Growth</h3>
+                <p>Reach new customers in your city and increase your daily orders without spending more on marketing.</p>
+            </div>
+            <div class="benefit-card">
+                <div class="benefit-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+                </div>
+                <h3>Easy Management</h3>
+                <p>Manage your orders, menu, and payouts effortlessly with our intuitive partner dashboard.</p>
+            </div>
+            <div class="benefit-card">
+                <div class="benefit-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18.5" cy="17.5" r="3.5"></circle><circle cx="5.5" cy="17.5" r="3.5"></circle><circle cx="15" cy="5" r="1"></circle><path d="M12 17.5V14l-3-3 4-3 2 3h2"></path></svg>
+                </div>
+                <h3>Fast Delivery</h3>
+                <p>Our fleet of delivery partners ensures your food reaches customers hot and fresh, every single time.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- How it Works section -->
+    <section class="how-it-works">
+        <div class="page-header" style="text-align: center; margin-bottom: 4rem;">
+            <h2>How to Join?</h2>
+            <p>Just 3 simple steps to start your digital journey</p>
+        </div>
+        <div class="steps-container">
+            <div class="step">
+                <span class="step-number">01</span>
+                <h4>Register Your Store</h4>
+                <p>Fill out the application form with your personal and restaurant details to create your partner account.</p>
+            </div>
+            <div class="step">
+                <span class="step-number">02</span>
+                <h4>Setup Your Menu</h4>
+                <p>Access your dashboard to upload your dishes, set prices, and add attractive food photos.</p>
+            </div>
+            <div class="step">
+                <span class="step-number">03</span>
+                <h4>Start Receiving Orders</h4>
+                <p>Switch on your store visibility and start accepting orders from hungry customers nearby.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Registration Section -->
+    <section id="register" class="registration-section">
+        <div class="cta-text">
+            <h2>Ready to start?</h2>
+            <p>Fill out the form and our team will get back to you within 24 hours to help you set up your store.</p>
+            <ul>
+                <li>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    <span>Zero initial registration fee</span>
+                </li>
+                <li>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    <span>Free professional photo shoot</span>
+                </li>
+                <li>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    <span>24/7 Partner Support</span>
+                </li>
+            </ul>
+        </div>
+
+        <div class="form-container" style="max-width: 100%; margin: 0;">
+            <div class="form-header">
+                <div class="form-icon">🏪</div>
+                <h2>Partner Application</h2>
+            </div>
+
+            <form action="/api/auth/store-register" method="POST" enctype="multipart/form-data">
+                <div class="form-section-label">👤 Owner Details</div>
+
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" name="name" placeholder="John Doe" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" placeholder="owner@restaurant.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" placeholder="Create a strong password" required>
+                </div>
+                <div class="form-group">
+                    <label for="address">Personal Address</label>
+                    <input type="text" id="address" name="address" placeholder="Your current address" required>
+                </div>
+
+                <div class="form-section-label">🏪 Restaurant Details</div>
+
+                <div class="form-group">
+                    <label for="storeName">Restaurant Name</label>
+                    <input type="text" id="storeName" name="storeName" placeholder="e.g. Tasty Grill" required>
+                </div>
+                <div class="form-group">
+                    <label for="storeAddress">Restaurant Address</label>
+                    <input type="text" id="storeAddress" name="storeAddress" placeholder="Physical location of restaurant" required>
+                </div>
+                <div class="form-group">
+                    <label for="storeImage">Store Cover Photo</label>
+                    <input type="file" id="storeImage" name="storeImage" accept="image/*" style="padding: 0.5rem;">
+                </div>
+
+                <button type="submit" class="btn w-full" style="margin-top: 1.5rem; padding: 1rem; font-size: 1.1rem; justify-content:center;">
+                    🚀 Register & Grow
+                </button>
+            </form>
+
+            <div class="form-footer">
+                Already have a partner account? <a href="/login">Sign in</a>
+            </div>
+        </div>
+    </section>
+</div>
+
+<%- include('partials/footer') %>

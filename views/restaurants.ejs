@@ -1,0 +1,37 @@
+<%- include('partials/header') %>
+
+<div class="page-header" style="margin-top: 1rem;">
+    <h2>All Restaurants</h2>
+    <p>Discover delicious food from restaurants near you</p>
+</div>
+
+<div class="grid">
+    <% if (restaurants && restaurants.length > 0) { %>
+        <% restaurants.forEach(r => { %>
+            <div class="card">
+                <a href="/restaurants/<%= r._id %>">
+                    <div class="card-img-wrap">
+                        <img src="<%= r.image %>" alt="<%= r.name %>" class="card-img" onerror="this.src='/uploads/default-restaurant.jpg'">
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title"><%= r.name %></h3>
+                        <div class="card-meta">
+                            <span class="rating">⭐ <%= r.rating %>/5</span>
+                        </div>
+                        <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1rem;">📍 <%= r.address %></p>
+                        <span class="btn btn-outline" style="font-size:0.82rem; padding:0.4rem 1rem; width:100%; justify-content:center;">View Menu →</span>
+                    </div>
+                </a>
+            </div>
+        <% }) %>
+    <% } else { %>
+        <div class="empty-state" style="grid-column: 1/-1;">
+            <div class="empty-icon">🏪</div>
+            <h3>No Restaurants Available</h3>
+            <p>Be the first to partner with us!</p>
+            <a href="/store-register" class="btn" style="margin-top: 1rem;">Become a Partner</a>
+        </div>
+    <% } %>
+</div>
+
+<%- include('partials/footer') %>
